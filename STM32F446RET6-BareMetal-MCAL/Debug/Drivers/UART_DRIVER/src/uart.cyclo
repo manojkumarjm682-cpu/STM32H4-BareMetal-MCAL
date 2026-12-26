@@ -1,0 +1,13 @@
+../Drivers/UART_DRIVER/src/uart.c:40:24:USART_GetPeripheral	7
+../Drivers/UART_DRIVER/src/uart.c:54:17:USART_GetPeripheralClock	3
+../Drivers/UART_DRIVER/src/uart.c:65:13:USART_EnablePeripheralClock	7
+../Drivers/UART_DRIVER/src/uart.c:79:13:GPIO_ConfigureAlternateFunction	1
+../Drivers/UART_DRIVER/src/uart.c:98:13:USART_ConfigureGPIO	7
+../Drivers/UART_DRIVER/src/uart.c:149:6:USART_Init	13
+../Drivers/UART_DRIVER/src/uart.c:219:6:USART_DeInit	2
+../Drivers/UART_DRIVER/src/uart.c:229:6:USART_SendByte	3
+../Drivers/UART_DRIVER/src/uart.c:242:6:USART_SendBuffer	3
+../Drivers/UART_DRIVER/src/uart.c:257:6:USART_SendString	3
+../Drivers/UART_DRIVER/src/uart.c:270:6:USART_SendNumber	3
+../Drivers/UART_DRIVER/src/uart.c:287:9:USART_ReceiveByte	3
+../Drivers/UART_DRIVER/src/uart.c:300:6:USART_ReceiveByteNonBlocking	4

@@ -1,0 +1,9 @@
+../Drivers/UART_DRIVER/src/uart.c:79:13:GPIO_ConfigureAlternateFunction	1
+../Drivers/UART_DRIVER/src/uart.c:149:6:USART_Init	16
+../Drivers/UART_DRIVER/src/uart.c:219:6:USART_DeInit	3
+../Drivers/UART_DRIVER/src/uart.c:229:6:USART_SendByte	4
+../Drivers/UART_DRIVER/src/uart.c:242:6:USART_SendBuffer	3
+../Drivers/UART_DRIVER/src/uart.c:257:6:USART_SendString	3
+../Drivers/UART_DRIVER/src/uart.c:270:6:USART_SendNumber	3
+../Drivers/UART_DRIVER/src/uart.c:287:9:USART_ReceiveByte	4
+../Drivers/UART_DRIVER/src/uart.c:300:6:USART_ReceiveByteNonBlocking	5

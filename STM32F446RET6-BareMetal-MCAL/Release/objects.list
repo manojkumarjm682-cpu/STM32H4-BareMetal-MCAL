@@ -1,4 +1,6 @@
 "./Drivers/GPIO_DRIVER/Src/stm32f4xx_gpio.o"
+"./Drivers/UART_DRIVER/src/uart.o"
+"./Drivers/UART_DRIVER/src/uart_cfg.o"
 "./Src/main.o"
 "./Src/syscalls.o"
 "./Src/sysmem.o"

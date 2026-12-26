@@ -1,82 +1,42 @@
-
 /**
  ******************************************************************************
  * @file    : main.c
- * @brief   : LED blinking using GPIO registers
+ * @brief   : Control LED with PC13 button interrupt
  * @target  : STM32F446RTE6
  ******************************************************************************
  */
 
-#include <stdint.h>
+#include "stm32f4xx_gpio.h"
 
-/* RCC register definitions */
-#define RCC_BASE       0x40023800UL
-#define RCC_AHB1ENR    (*(volatile uint32_t *)(RCC_BASE + 0x30UL))
-
-/* GPIOA register definitions */
-#define GPIOA_BASE     0x40020000UL
-#define GPIOA_MODER    (*(volatile uint32_t *)(GPIOA_BASE + 0x00UL))
-#define GPIOA_OTYPER   (*(volatile uint32_t *)(GPIOA_BASE + 0x04UL))
-#define GPIOA_OSPEEDR  (*(volatile uint32_t *)(GPIOA_BASE + 0x08UL))
-#define GPIOA_PUPDR    (*(volatile uint32_t *)(GPIOA_BASE + 0x0CUL))
-#define GPIOA_ODR      (*(volatile uint32_t *)(GPIOA_BASE + 0x14UL))
-#define GPIOA_BSRR     (*(volatile uint32_t *)(GPIOA_BASE + 0x18UL))
-
-/* LED configuration */
-#define LED_PIN        5U
-#define LED_PIN_MASK   (1UL << LED_PIN)
-
-/* Simple software delay */
-static void Delay(volatile uint32_t count)
-{
-    while (count > 0U)
-    {
-        count--;
-    }
-}
-
-/* GPIO initialization */
-static void GPIO_LED_Init(void)
-{
-    /* 1. Enable GPIOA peripheral clock */
-    RCC_AHB1ENR |= (1UL << 0U);
-
-    /* Read back to allow clock enable to take effect */
-    (void)RCC_AHB1ENR;
-
-    /* 2. Configure PA5 as General Purpose Output */
-    GPIOA_MODER &= ~(3UL << (LED_PIN * 2U));
-    GPIOA_MODER |=  (1UL << (LED_PIN * 2U));
-
-    /* 3. Configure Push-Pull output */
-    GPIOA_OTYPER &= ~LED_PIN_MASK;
-
-    /* 4. Configure Low speed */
-    GPIOA_OSPEEDR &= ~(3UL << (LED_PIN * 2U));
-
-    /* 5. No pull-up, no pull-down */
-    GPIOA_PUPDR &= ~(3UL << (LED_PIN * 2U));
-
-    /* 6. Initially switch LED OFF */
-    GPIOA_BSRR = (LED_PIN_MASK << 16U);
-}
+#define LED_PORT    GPIOA
+#define LED_PIN     GPIO_PIN_5
+#define BUTTON_PORT GPIOC
+#define BUTTON_PIN  GPIO_PIN_13
 
 int main(void)
 {
-    /* Initialize LED GPIO */
-    GPIO_LED_Init();
+    GPIO_Handle_t led = {0};
+    GPIO_Handle_t button = {0};
 
-    /* Infinite loop */
+    led.pGPIOx = LED_PORT;
+    led.GPIO_PinConfig.GPIO_PinNumber = LED_PIN;
+    led.GPIO_PinConfig.GPIO_PinMode = GPIO_MODE_OUTPUT;
+    led.GPIO_PinConfig.GPIO_PinSpeed = GPIO_SPEED_LOW;
+    led.GPIO_PinConfig.GPIO_PinPuPdControl = GPIO_NO_PUPD;
+    led.GPIO_PinConfig.GPIO_PinOPType = GPIO_OP_TYPE_PP;
+    GPIO_Init(&led);
+
+    button.pGPIOx = BUTTON_PORT;
+    button.GPIO_PinConfig.GPIO_PinNumber = BUTTON_PIN;
+    button.GPIO_PinConfig.GPIO_PinMode = GPIO_MODE_IT_RFT;
+    button.GPIO_PinConfig.GPIO_PinSpeed = GPIO_SPEED_LOW;
+    button.GPIO_PinConfig.GPIO_PinPuPdControl = GPIO_PIN_PU;
+    GPIO_Init(&button);
+
+    GPIO_WriteToOutputPin(LED_PORT, LED_PIN, GPIO_PIN_RESET);
+
     while (1)
     {
-        /* LED ON */
-        GPIOA_BSRR = LED_PIN_MASK;
-
-        Delay(5000000U);
-
-        /* LED OFF */
-        GPIOA_BSRR = (LED_PIN_MASK << 16U);
-
-        Delay(5000000U);
+        /* LED is controlled by the button interrupt. */
     }
 }

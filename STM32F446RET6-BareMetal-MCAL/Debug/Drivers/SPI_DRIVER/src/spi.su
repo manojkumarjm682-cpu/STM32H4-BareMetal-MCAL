@@ -1,0 +1,15 @@
+../Drivers/SPI_DRIVER/src/spi.c:12:23:SPI_GetPeripheral	16	static
+../Drivers/SPI_DRIVER/src/spi.c:24:13:SPI_EnableClock	16	static
+../Drivers/SPI_DRIVER/src/spi.c:36:13:SPI_DisableClock	16	static
+../Drivers/SPI_DRIVER/src/spi.c:48:13:SPI_ConfigurePin	48	static
+../Drivers/SPI_DRIVER/src/spi.c:65:13:SPI_GPIO_Init	16	static
+../Drivers/SPI_DRIVER/src/spi.c:98:13:SPI_ConfigureChipSelect	40	static
+../Drivers/SPI_DRIVER/src/spi.c:113:16:SPI_WaitForFlag	32	static
+../Drivers/SPI_DRIVER/src/spi.c:130:6:SPI_init	24	static
+../Drivers/SPI_DRIVER/src/spi.c:183:6:SPI_dinit	16	static
+../Drivers/SPI_DRIVER/src/spi.c:197:16:SPI_TransmitReceive	32	static
+../Drivers/SPI_DRIVER/src/spi.c:230:16:SPI_Transmit	24	static
+../Drivers/SPI_DRIVER/src/spi.c:242:16:SPI_Receive	24	static
+../Drivers/SPI_DRIVER/src/spi.c:264:16:SPI_GetRegisterSnapshot	24	static
+../Drivers/SPI_DRIVER/src/spi.c:283:6:SPI_CS_High	8	static
+../Drivers/SPI_DRIVER/src/spi.c:288:6:SPI_CS_Low	8	static

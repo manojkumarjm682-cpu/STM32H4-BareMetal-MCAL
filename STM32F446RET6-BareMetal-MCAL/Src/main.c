@@ -8,6 +8,7 @@
 
 #include "stm32f4xx_gpio.h"
 #include "uart.h"
+#include "spi.h"
 #include <stdint.h>
 #include <stdio.h>
 
@@ -62,20 +63,25 @@ int main(void)
     SYSTICK_CTRL = (1UL << 2U) | 1UL; /* Core clock, timer enabled */
 
     USART_Init();
-
-    uint32_t debugCount = 0U;
+    SPI_init();
 
     while (1)
     {
-        char txBuffer[40];
+        uint8_t receivedByte = 0U;
+        uint8_t responseByte = 0xA5U;
 
-        (void)snprintf(txBuffer, sizeof(txBuffer),
-                       "count = %lu\r\n", (unsigned long)debugCount);
-        USART_SendString(USART_CHANNEL_2, txBuffer);
+        SPI_ReturnType result =
+            SPI_TransmitReceive(SPI_CHANNEL_1, responseByte, &receivedByte);
 
-        debugCount++;
-        Delay10ms();
+        if (result == SPI_RESULT_OK)
+        {
+            char message[64];
 
-        /* LED is controlled by the button interrupt. */
+            (void)snprintf(message, sizeof(message),
+                           "F4 RX=0x%02X TX=0x%02X\r\n",
+                           (unsigned int)receivedByte,
+                           (unsigned int)responseByte);
+            USART_SendString(USART_CHANNEL_2, message);
+        }
     }
 }

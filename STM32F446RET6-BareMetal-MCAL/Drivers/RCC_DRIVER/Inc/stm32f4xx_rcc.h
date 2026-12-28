@@ -100,6 +100,17 @@ typedef struct
 #define SYSCFG_PCLK_RESET() \
     do { RCC->APB2RSTR |= (1U << 14); RCC->APB2RSTR &= ~(1U << 14); } while (0)
 
+/* SPI peripheral clocks */
+#define SPI1_PCLK_EN() do { RCC->APB2ENR |=  (1U << 12); } while (0)
+#define SPI2_PCLK_EN() do { RCC->APB1ENR |=  (1U << 14); } while (0)
+#define SPI3_PCLK_EN() do { RCC->APB1ENR |=  (1U << 15); } while (0)
+#define SPI4_PCLK_EN() do { RCC->APB2ENR |=  (1U << 13); } while (0)
+
+#define SPI1_PCLK_DI() do { RCC->APB2ENR &= ~(1U << 12); } while (0)
+#define SPI2_PCLK_DI() do { RCC->APB1ENR &= ~(1U << 14); } while (0)
+#define SPI3_PCLK_DI() do { RCC->APB1ENR &= ~(1U << 15); } while (0)
+#define SPI4_PCLK_DI() do { RCC->APB2ENR &= ~(1U << 13); } while (0)
+
 _Static_assert(offsetof(RCC_RegDef_t, AHB1ENR) == 0x30U,
                "RCC AHB1ENR offset incorrect");
 _Static_assert(offsetof(RCC_RegDef_t, APB2ENR) == 0x44U,

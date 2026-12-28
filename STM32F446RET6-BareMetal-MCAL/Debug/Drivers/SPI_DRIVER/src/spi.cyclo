@@ -1,0 +1,15 @@
+../Drivers/SPI_DRIVER/src/spi.c:12:23:SPI_GetPeripheral	5
+../Drivers/SPI_DRIVER/src/spi.c:24:13:SPI_EnableClock	5
+../Drivers/SPI_DRIVER/src/spi.c:36:13:SPI_DisableClock	5
+../Drivers/SPI_DRIVER/src/spi.c:48:13:SPI_ConfigurePin	1
+../Drivers/SPI_DRIVER/src/spi.c:65:13:SPI_GPIO_Init	5
+../Drivers/SPI_DRIVER/src/spi.c:98:13:SPI_ConfigureChipSelect	1
+../Drivers/SPI_DRIVER/src/spi.c:113:16:SPI_WaitForFlag	3
+../Drivers/SPI_DRIVER/src/spi.c:130:6:SPI_init	8
+../Drivers/SPI_DRIVER/src/spi.c:183:6:SPI_dinit	3
+../Drivers/SPI_DRIVER/src/spi.c:197:16:SPI_TransmitReceive	6
+../Drivers/SPI_DRIVER/src/spi.c:230:16:SPI_Transmit	3
+../Drivers/SPI_DRIVER/src/spi.c:242:16:SPI_Receive	4
+../Drivers/SPI_DRIVER/src/spi.c:264:16:SPI_GetRegisterSnapshot	3
+../Drivers/SPI_DRIVER/src/spi.c:283:6:SPI_CS_High	1
+../Drivers/SPI_DRIVER/src/spi.c:288:6:SPI_CS_Low	1

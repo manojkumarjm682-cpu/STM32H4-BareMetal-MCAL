@@ -23,6 +23,7 @@ C_DEPS :=
 # Every subdirectory with source files must be described here
 SUBDIRS := \
 Drivers/GPIO_DRIVER/Src \
+Drivers/SPI_DRIVER/src \
 Drivers/UART_DRIVER/src \
 Src \
 Startup \
